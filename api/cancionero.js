@@ -1,3 +1,4 @@
+import { handleAppBranding } from '../lib/app-branding.js';
 import { handleAttendance } from '../lib/attendance.js';
 import crypto from 'crypto';
 import { Readable } from 'node:stream';
@@ -31,6 +32,7 @@ async function requireApproved(req,res){
 }
 
 export default async function handler(req, res) {
+  if (handleAppBranding(req, res)) return;
   try {
     if (req.method === 'POST') {
       const action=req.body?.action;

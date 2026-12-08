@@ -8,6 +8,12 @@ on:
       - 'lib/password-reset-page.js'
       - 'tests/responsive-layout.mjs'
       - 'christmas.js'
+      - 'app-icon-help.js'
+      - 'api/app-*.js'
+      - 'lib/app-branding.js'
+      - 'tests/app-branding.test.js'
+      - 'manifest.json'
+      - 'vercel.json'
       - 'tests/christmas-layout.mjs'
       - '.github/workflows/responsive.yml'
 permissions:
