@@ -34,6 +34,7 @@ async function fixture(file, {width=375,height=812, reducedMotion='no-preference
     document.documentElement.style.setProperty('--app-safe-top','59px');
   });
   await page.addScriptTag({content:source});
+  if(file==='index.html')await page.addScriptTag({content:readFileSync('app-icon-help.js','utf8')});
   return {page, errors};
 }
 try {
@@ -49,6 +50,13 @@ try {
     await toggle.click();assert.equal(await toggle.getAttribute('aria-pressed'),'true');
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`${file} ${width}: overflow`);
     if(file==='index.html'&&width===375){
+      assert.equal(await page.locator('.app-icon-help').count(),1);
+      await page.locator('.app-icon-help summary').click();
+      assert.match(await page.locator('.app-icon-help').innerText(),/Safari.*Compartir/);
+      assert.match(await page.locator('.app-icon-help').innerText(),/Chrome/);
+      await page.locator('.app-icon-help button').click();assert.equal(await page.locator('.app-icon-help').count(),0);
+      const delays=await page.locator('.holiday-bulb').evaluateAll(els=>els.map(el=>getComputedStyle(el).animationDelay));
+      assert.equal(new Set(delays).size,15,'Each light must start at a distinct step');
       await page.evaluate(()=>window.scrollTo(0,0));
       assert.equal(await page.locator('.holiday-snow').isVisible(),true);
       await page.screenshot({path:'responsive-artifacts/christmas-home-mobile.png',fullPage:false});
@@ -74,6 +82,12 @@ try {
     const {page}=await fixture('ia.html',options);
     if(options.month===6)assert.equal(await page.locator('.holiday-toggle').count(),0);
     else assert.equal(await page.locator('.holiday-snow').isVisible(),false);
+    await page.close();
+  }
+  for(const [month,expected] of [[11,'Un icono navideño'],[0,'Volvamos al icono'],[6,null]]){
+    const {page}=await fixture('index.html',{month});
+    if(expected)assert.match(await page.locator('.app-icon-help').innerText(),new RegExp(expected));
+    else assert.equal(await page.locator('.app-icon-help').count(),0);
     await page.close();
   }
   console.log('Christmas: all active pages fit five mobile/tablet/desktop/landscape sizes; preference, reduced motion, reading, lazy dialogs and season verified.');

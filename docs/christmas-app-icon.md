@@ -1,0 +1,7 @@
+# Seasonal app icon
+
+Generated with the built-in image-generation tool on 2026-12-08, using the existing icon-512.png as an edit target. Production PNG derivatives are 180, 192 and 512 pixels. Original icon-192.png and icon-512.png are preserved. The manifest and Apple touch-icon switch back outside December–January 6 using the Mexico City calendar. The operating system controls updates of an already installed icon; the app never removes or reinstalls itself.
+
+## Prompt
+
+Edit target: the supplied exact Tuna de Derecho FES Acatlán crest app icon. Create a polished Christmas seasonal version for an installed mobile app, square 1024x1024, solid near-black background, full bleed background with no rounded corners (phone applies mask). Preserve ALL original crest artwork, gold shield, green laurel wreath and white lettering EXACTLY, with every original letter unchanged; do not redraw or reinterpret the crest. Keep the complete original crest at about 76% of canvas width centered in a safe inset area so a circular app mask cannot crop the lettering or laurels. Add one small red velvet Santa hat with white fur and a white pompom perched playfully on the TOP RIGHT of the circular crest, above the lettering rather than covering it; a tiny subtle layer of icy white snow on the outer upper laurel leaves. Elegant, restrained, clean silhouette readable at 48px. No new words, no extra logos, no border, no phone mockup. Main requirement preserve the supplied emblem identity and typography; only add seasonal decorations outside it.

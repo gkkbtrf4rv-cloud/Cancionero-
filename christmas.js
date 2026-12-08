@@ -16,7 +16,7 @@
   if (getComputedStyle(host).position === 'static') host.classList.add('holiday-positioned');
   const wire = document.createElement('div');
   wire.className = 'holiday-wire'; wire.setAttribute('aria-hidden', 'true');
-  for (let i = 0; i < 15; i++) { const bulb = document.createElement('span'); bulb.className = 'holiday-bulb'; wire.append(bulb); }
+  for (let i = 0; i < 15; i++) { const bulb = document.createElement('span'); bulb.className = 'holiday-bulb'; bulb.style.setProperty('--bulb-step', String(i)); wire.append(bulb); }
   host.prepend(wire);
   document.querySelectorAll('img.crest, .reader-brand img, header.brand > img').forEach(img => {
     const wrap = document.createElement('span'); wrap.className = 'holiday-crest';

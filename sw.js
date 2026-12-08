@@ -1,4 +1,4 @@
-const CACHE_NAME = "cancionero-tuna-derecho-v90";
+const CACHE_NAME = "cancionero-tuna-derecho-v91";
 const UPDATE_MARKER_URL = "/__cancionero_update_marker__";
 const ASSETS_TO_CACHE = ["/", "/manifest.json", "/icon-192.png", "/icon-512.png"];
 
@@ -6,10 +6,10 @@ self.addEventListener("install", (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
     // El cache-bust evita reutilizar una copia HTTP antigua del shell.
-    const fresh = await fetch('/?app-shell=v90', { cache: 'no-store' });
+    const fresh = await fetch('/?app-shell=v91', { cache: 'no-store' });
     if (!fresh?.ok) throw new Error('No se pudo guardar el arranque.');
     await cache.put('/', fresh.clone());
-    await cache.addAll(['/christmas.css?v=90','/christmas.js?v=90','/glass.js?v=84','/themes.js?v=81','/redesign.css?v=85','/offline.html','/offline-data.js?v=75','/permission.js?v=76','/attendance.js?v=74','/responsive.css?v=63','/safe-area.css?v=64','/site-footer.css?v=63','/site-footer.js?v=61']);
+    await cache.addAll(['/app-icon-help.js?v=91','/christmas.css?v=91','/christmas.js?v=91','/glass.js?v=84','/themes.js?v=81','/redesign.css?v=85','/offline.html','/offline-data.js?v=75','/permission.js?v=76','/attendance.js?v=74','/responsive.css?v=63','/safe-area.css?v=64','/site-footer.css?v=63','/site-footer.js?v=61']);
     await Promise.allSettled([
       cache.add(new Request('/assets/approved-design.webp?v=85', { cache: 'reload' })),
       cache.add(new Request('/assets/manizales-hero.webp?v=83', { cache: 'reload' })),
@@ -43,6 +43,17 @@ self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
   const url = new URL(event.request.url);
   if (url.pathname.startsWith('/api/') || /^\/mi-ficha(?:\.(?:html|js|css))?$/.test(url.pathname)) return;
+  // Always revalidate install metadata so January can restore the usual icon.
+  if (url.origin === self.location.origin && url.pathname === '/manifest.json') {
+    event.respondWith((async () => {
+      try {
+        const response = await fetch(event.request, {cache:'no-cache'});
+        if (!response.ok) throw new Error('manifest unavailable');
+        const cache = await caches.open(CACHE_NAME);await cache.put(event.request,response.clone());return response;
+      } catch {return (await caches.match(event.request)) || new Response('Manifest unavailable',{status:503});}
+    })());return;
+  }
+
   // El administrador debe recibir sus controles actuales al conectarse.
   if (url.pathname.startsWith('/admin-assets/')) return;
 
