@@ -43,7 +43,7 @@ try {
     const toggle=page.getByRole('button',{name:'Efectos navideños',exact:true});
     await toggle.scrollIntoViewIfNeeded();
     assert.equal(await toggle.getAttribute('aria-pressed'),'true',file);
-    const box=await toggle.boundingBox();assert.ok(box.height>=44&&box.x>=0&&box.x+box.width<=width+1,`${file}: toggle clipped`);
+    const box=await toggle.boundingBox();assert.ok(box.height>=44&&box.x>=0&&box.x+box.width<=width+1,`${file} ${width}x${height}: toggle clipped ${JSON.stringify(box)}`);
     await toggle.click();assert.equal(await toggle.getAttribute('aria-pressed'),'false');
     assert.equal(await page.evaluate(()=>localStorage.getItem('cancionero_christmas_effects_v1')),'off');
     await toggle.click();assert.equal(await toggle.getAttribute('aria-pressed'),'true');

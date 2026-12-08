@@ -8,9 +8,9 @@
 .holiday-bulb:nth-child(4n){animation-delay:-2s}
 .holiday-crest{position:relative;display:inline-grid;flex:0 0 auto;line-height:0;max-width:100%;vertical-align:middle}
 .holiday-enabled .holiday-crest::after{content:'';position:absolute;top:0;left:12%;right:12%;height:7px;border-radius:60% 70% 35% 40%;background:linear-gradient(#fff,#dfedf2bb);box-shadow:0 1px 5px #edf6ff66;transform:rotate(-6deg);pointer-events:none}
-button.holiday-toggle{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;max-width:100%;padding:8px 12px;margin-top:10px;border:1px solid #bda16b80;border-radius:12px;background:#24151c;color:#eed59c;font:12px/1.35 system-ui,sans-serif;letter-spacing:normal;text-transform:none;cursor:pointer;position:relative;z-index:2;flex:0 1 auto;touch-action:manipulation}
-button.holiday-toggle::before{content:'✧';font-size:16px}button.holiday-toggle[aria-pressed=false]{color:#c9bca8;background:#1c1619}
-button.holiday-toggle:focus-visible{outline:2px solid #eed59c;outline-offset:3px}
+body button.holiday-toggle{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;max-width:100%;padding:8px 12px;margin-top:10px;border:1px solid #bda16b80;border-radius:12px;background:#24151c;color:#eed59c;font:12px/1.35 system-ui,sans-serif;letter-spacing:normal;text-transform:none;cursor:pointer;position:relative;z-index:2;flex:0 1 auto;touch-action:manipulation}
+body button.holiday-toggle::before{content:'✧';font-size:16px}body button.holiday-toggle[aria-pressed=false]{color:#c9bca8;background:#1c1619}
+body button.holiday-toggle:focus-visible{outline:2px solid #eed59c;outline-offset:3px}
 .holiday-snow{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:55;contain:strict}
 .holiday-snow[hidden]{display:none!important}
 .holiday-flake{position:absolute;left:var(--left);top:-12px;width:3px;height:3px;border-radius:50%;background:#f1f5f1;opacity:.6;animation:holiday-fall var(--duration) linear var(--delay) infinite;pointer-events:none}
