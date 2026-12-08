@@ -1,6 +1,6 @@
 /* Optional home-screen icon instructions; this never installs or removes an app. */
 (() => {
-  const host = document.querySelector('#inicioPremium');
+  const host = document.querySelector('#vista-lista');
   if (!host) return;
   const parts=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/Mexico_City',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date()).map(p=>[p.type,p.value]));
   const month=Number(parts.month),day=Number(parts.day),year=Number(parts.year);
@@ -9,7 +9,8 @@
   if (!holiday && !returning) return;
   const season=month===12?year:year-1;
   const key=`cancionero_icon_help_${season}_${holiday?'holiday':'return'}`;
-  try {if(localStorage.getItem(key)==='done')return;} catch {}
+  let dismissed=false;
+  try {dismissed=localStorage.getItem(key)==='done';} catch {}
   const card=document.createElement('section');card.className='app-icon-help';card.setAttribute('aria-label',holiday?'Icono navideño opcional':'Volver al icono habitual');
   const top=document.createElement('div');top.className='app-icon-help-top';
   const icon=document.createElement('img');icon.src=holiday?'/assets/christmas-icon-180.png':'/assets/app-icon-original-180.png';icon.alt=holiday?'Escudo con gorrito navideño':'Escudo habitual de la Tuna';icon.width=64;icon.height=64;
@@ -22,5 +23,18 @@
   const note=document.createElement('p');note.textContent='Comprueba el nuevo acceso antes de quitar el anterior. Puede pedirte iniciar sesión de nuevo. Si ya tienes el icono que quieres, no necesitas hacer nada.';
   details.append(iphone,android,note);
   const dismiss=document.createElement('button');dismiss.type='button';dismiss.textContent='Ya está / Ocultar aviso';dismiss.addEventListener('click',()=>{try{localStorage.setItem(key,'done');}catch{}card.remove();});
-  card.append(top,details,dismiss);host.append(card);
+  card.append(top,details,dismiss);
+  if(!dismissed)host.prepend(card);
+  const settings=document.querySelector('#settingsPanel');
+  if(settings){
+    const reopen=document.createElement('button');reopen.type='button';reopen.className='account-btn';
+    reopen.textContent=holiday?'Icono navideño · Instrucciones':'Volver al icono habitual';
+    reopen.addEventListener('click',()=>{
+      settings.classList.remove('open');
+      document.querySelector('[data-premium-nav="home"]')?.click();
+      host.prepend(card);details.open=true;
+      requestAnimationFrame(()=>card.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
+    });
+    settings.append(reopen);
+  }
 })();

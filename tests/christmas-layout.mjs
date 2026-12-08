@@ -51,10 +51,19 @@ try {
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`${file} ${width}: overflow`);
     if(file==='index.html'&&width===375){
       assert.equal(await page.locator('.app-icon-help').count(),1);
+      await page.evaluate(()=>document.body.classList.add('has-featured-event'));
+      assert.equal(await page.locator('#inicioPremium').isVisible(),false);
+      assert.equal(await page.locator('.app-icon-help').isVisible(),true,'Featured events must not hide icon guidance');
+      await page.locator('.app-icon-help').screenshot({path:'responsive-artifacts/icon-help-with-featured-event.png'});
       await page.locator('.app-icon-help summary').click();
       assert.match(await page.locator('.app-icon-help').innerText(),/Safari.*Compartir/);
       assert.match(await page.locator('.app-icon-help').innerText(),/Chrome/);
       await page.locator('.app-icon-help button').click();assert.equal(await page.locator('.app-icon-help').count(),0);
+      await page.evaluate(()=>document.querySelector('#settingsPanel').classList.add('open'));
+      await page.getByRole('button',{name:'Icono navideño · Instrucciones',exact:true}).click();
+      assert.equal(await page.locator('.app-icon-help').isVisible(),true);
+      await page.locator('.app-icon-help button').click();
+      await page.evaluate(()=>{document.querySelector('#settingsPanel').classList.remove('open');document.body.classList.remove('has-featured-event');});
       const delays=await page.locator('.holiday-bulb').evaluateAll(els=>els.map(el=>getComputedStyle(el).animationDelay));
       assert.equal(new Set(delays).size,15,'Each light must start at a distinct step');
       await page.evaluate(()=>window.scrollTo(0,0));
