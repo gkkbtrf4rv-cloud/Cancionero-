@@ -10,7 +10,7 @@ test('season follows Mexico City calendar and restores original icons after Janu
  assert.equal(christmasSeason(date('2026-12-01T06:00:00Z')),2026);
  assert.equal(christmasSeason(date('2027-01-07T05:59:59Z')),2026);
  assert.equal(christmasSeason(date('2027-01-07T06:00:00Z')),null);
- const original=JSON.parse(readFileSync(new URL('../manifest.json',import.meta.url),'utf8'));
+ const original=JSON.parse(readFileSync(new URL('../lib/app-manifest-base.json',import.meta.url),'utf8'));
  assert.deepEqual(appManifest(date('2027-02-01T12:00:00Z')).icons,original.icons);
  const festive=appManifest(date('2026-12-08T12:00:00Z'));
  assert.equal(festive.id,'/');assert.equal(festive.start_url,original.start_url);assert.equal(festive.name,original.name);
