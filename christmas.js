@@ -25,6 +25,7 @@
   const toggle = document.createElement('button');
   toggle.type = 'button'; toggle.className = 'holiday-toggle';
   toggle.textContent = 'Efectos navideños';
+  toggle.setAttribute('aria-label', 'Efectos navideños');
   host.append(toggle);
   const snow = document.createElement('div');
   snow.className = 'holiday-snow'; snow.setAttribute('aria-hidden', 'true');
